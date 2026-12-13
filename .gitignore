@@ -1,0 +1,18 @@
+# Compiled outputs & dependencies
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Local environment & secrets
+.env
+*.env.local
+uploads/
+logs/
+
+# IDEs & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,61 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: careerpulse-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-careerpulse_ai}
+      MYSQL_USER: ${DB_USER:-careerpulse}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-careerpulse123}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootpassword123}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    container_name: careerpulse-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-careerpulse_ai}
+      DB_USER: ${DB_USER:-careerpulse}
+      DB_PASSWORD: ${DB_PASSWORD:-careerpulse123}
+      JWT_SECRET: ${JWT_SECRET:-CareerPulseAI_Docker_JWT_Signing_Key_Change_Me_2026!}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      EXTERNAL_JOBS_ENABLED: ${EXTERNAL_JOBS_ENABLED:-false}
+      EXTERNAL_JOBS_API_URL: ${EXTERNAL_JOBS_API_URL:-https://www.arbeitnow.com/api/job-board-api}
+      APP_FRONTEND_URL: http://localhost
+      CORS_ALLOWED_ORIGINS: http://localhost,http://localhost:5173
+    ports:
+      - "8080:8080"
+    volumes:
+      - resume_uploads:/app/uploads/resumes
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: careerpulse-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  mysql_data:
+  resume_uploads:

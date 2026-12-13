@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "CareerPulse AI API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Alex Morgan\",\n  \"email\": \"alex@example.com\",\n  \"password\": \"StrongPass@123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"alex.morgan@careerpulse.ai\",\n  \"password\": \"Seeker@12345\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Profile - Get Full Profile",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/profile"
+      }
+    },
+    {
+      "name": "Resumes - Upload & Parse",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/resumes/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [{ "key": "file", "type": "file", "src": "" }]
+        }
+      }
+    },
+    {
+      "name": "Recommendations - Get Matches",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/recommendations?refresh=true"
+      }
+    },
+    {
+      "name": "ATS - Analyze Resume",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/ats/analyze",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetJobTitle\": \"Java Developer\",\n  \"jobDescriptionText\": \"Looking for Java, Spring Boot, MySQL, REST APIs, Docker.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Jobs - Search",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/jobs?q=Java&page=0&size=10"
+      }
+    },
+    {
+      "name": "Admin - Analytics",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/admin/analytics"
+      }
+    }
+  ]
+}

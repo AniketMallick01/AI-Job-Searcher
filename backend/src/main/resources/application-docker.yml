@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:mysql://${DB_HOST:mysql}:${DB_PORT:3306}/${DB_NAME:careerpulse_ai}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&createDatabaseIfNotExist=true
+    username: ${DB_USER:careerpulse}
+    password: ${DB_PASSWORD:careerpulse123}
+
+app:
+  upload:
+    dir: /app/uploads/resumes
